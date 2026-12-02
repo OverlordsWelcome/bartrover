@@ -20,9 +20,18 @@ Joystick/gamepad capability by default with optional keyboard launch command.
 
 Concurrent requirements (place packages in src directory):
 
+	[This Repository]
+	git clone -b Jazzy https://github.com/yeagerninja/bartrover
+
+	[Concurrent Requirements]
+	camera_ros
 	git clone https://github.com/YJ0528/diffdrive_arduino
+	libcamera
 	git clone https://github.com/joshnewans/serial
 	git clone https://github.com/Slamtec/sllidar_ros2.git
+
+	[Optional]
+	git clone https://github.com/yeagerninja/ROS2_devcontainer
 
 
 Simulation:
