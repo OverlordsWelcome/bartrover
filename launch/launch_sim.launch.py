@@ -49,9 +49,19 @@ def generate_launch_description():
     default_world = os.path.join(
         get_package_share_directory(package_name),
         'worlds',
-        'basic.world'
+        #'empty.sdf' #<--- UPDATE WORLD FILE
+        'obstacles.sdf'
+        #'warehouse.sdf'
         )    
     
+    # Define rviz config file
+    #rviz_config_file = os.path.join(
+    #    get_package_share_directory(package_name),
+    #    'rviz',
+        #'bartrover_001.rviz'#<--- UPDATE RVIZ CONFIG FILE
+    #    'bartrover_002.rviz'
+    #    )    
+
     world = LaunchConfiguration('world')
 
     world_arg = DeclareLaunchArgument(
@@ -74,6 +84,14 @@ def generate_launch_description():
                                    '-z', '0.1'],
                         output='screen')
 
+    #rviz =  Node(
+    #    package='rviz2',
+    #    executable='rviz2',
+    #    name='rviz2',
+    #    arguments=['-d', rviz_config_file], # Load config
+    #    parameters=[{'use_sim_time': True}], # Enable Sim Time
+    #    output='screen'
+    #    )
 
     diff_drive_spawner = Node(
         package="controller_manager",
@@ -112,6 +130,7 @@ def generate_launch_description():
         twist_mux,
         world_arg,
         gazebo,
+        #rviz,
         spawn_entity,
         diff_drive_spawner,
         joint_broad_spawner,

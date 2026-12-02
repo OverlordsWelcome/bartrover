@@ -12,14 +12,18 @@ slam_toolbox:
     # ROS Parameters
     odom_frame: odom
     map_frame: map
-    base_frame: body_link
+    base_frame: base_footprint
     scan_topic: /scan
-    mode: localization
+    us_map_saver: true
+    # Choose mapping OR localization
+    mode: mapping
+    #mode: localization
 
     # if you'd like to immediately start continuing a map at a given pose
     # or at the dock, but they are mutually exclusive, if pose is given
-    # will use pose
-    map_file_name: /home/dev/ws_bartrover/my_map_serial
+    # will use pose, uncomment map file when "mode: localization"
+    # map_file_name: /home/bearcat/ws_bartrover/basic_world_map001
+    # map_file_name: /home/bearcat/ws_bartrover/MAPNAME
     # map_start_pose: [0.0, 0.0, 0.0]
     map_start_at_dock: true
 
@@ -28,7 +32,7 @@ slam_toolbox:
     transform_publish_period: 0.02 #if 0 never publishes odometry
     map_update_interval: 5.0
     resolution: 0.05
-    max_laser_range: 20.0 #for rastering images
+    max_laser_range: 10.0 #for rastering images
     minimum_time_interval: 0.5
     transform_timeout: 0.2
     tf_buffer_duration: 30.

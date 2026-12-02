@@ -15,6 +15,9 @@
 	<material name="White">
 		<color rgba="1.0 1.0 1.0 1.0"/>
 	</material>
+	<material name="DarkGrey">
+		<color rgba="0.15 0.15 0.15 1.0"/>
+	</material>
 	<material name="Yellow">
 		<color rgba="1.0 1.0 0.0 1.0"/>
 	</material>

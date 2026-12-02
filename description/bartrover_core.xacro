@@ -12,10 +12,17 @@
 	<!-- ********************** BASE LINK *********************************  -->
     <link name="base_link">
     </link>
-    <gazebo reference="base_link">
-        <material>Gazebo/White</material>
-    </gazebo>
 	
+    <!-- ********************** BASE FOOTPRINT LINK ****************************  -->
+    <joint name="base_footprint_joint" type="fixed">
+        <parent link="base_link" />
+        <child link="base_footprint" />
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+    </joint>
+    
+    <link name="base_footprint">
+    </link>
+
     <!-- ********************** BODY LINK *********************************  -->
     <joint name="base_joint" type="fixed">
         <axis rpy="0 0 0" xyz="0 0 0"/>
@@ -30,7 +37,7 @@
             <geometry>
                 <box size="${body_length} ${wheel_separation} ${body_height}"/>
             </geometry>
-			<material name="White" />
+			<material name="DarkGrey" />
 		</visual>
 		<collision>
 			<origin xyz="0 0 0.03" rpy="0 0 0" />
@@ -42,10 +49,6 @@
             <origin xyz="0 0 0.03" rpy="0 0 0"/>
         </xacro:inertial_box>
     </link>
-    <gazebo reference="body_link">
-        <material>Gazebo/White</material>
-    </gazebo>
-
 
     <!-- ********************** WHEEL LINKS REAR ********************************* -->
     <!-- ********************** LEFT ********************************* -->
@@ -83,7 +86,6 @@
         <kd value="${contact_damping}" />
         <fdir1 value="1 0 0"/>
         <minDepth>0</minDepth>
-        <material>Gazebo/Red</material>
     </gazebo>
 
     <joint name="rear_left_marker_joint" type="fixed">
@@ -105,10 +107,6 @@
             <inertia ixx="0.0" ixy="0.0" ixz="0.0" iyy="0.0" iyz="0.0" izz="0.0" />
         </inertial>
     </link>
-    <gazebo reference="rear_left_marker">
-        <material>Gazebo/White</material>
-    </gazebo>
-
     <!-- ********************** RIGHT ********************************* -->
     <joint name="rear_right_wheel_joint" type="continuous">
         <parent link="body_link" />
@@ -144,7 +142,6 @@
         <kd value="${contact_damping}" />
         <fdir1 value="1 0 0"/>
         <minDepth>0</minDepth>
-        <material>Gazebo/Red</material>
     </gazebo>
 
     <joint name="rear_right_marker_joint" type="fixed">
@@ -166,10 +163,6 @@
             <inertia ixx="0.0" ixy="0.0" ixz="0.0" iyy="0.0" iyz="0.0" izz="0.0" />
         </inertial>
     </link>
-    <gazebo reference="rear_right_marker">
-        <material>Gazebo/White</material>
-    </gazebo>
-
     
     <!-- ********************** WHEEL LINKS MIDDLE ********************************* --> 
     <!-- ********************** LEFT ********************************* -->
@@ -207,7 +200,6 @@
         <kd value="${contact_damping}" />
         <fdir1 value="1 0 0"/>
         <minDepth>0</minDepth>
-        <material>Gazebo/Red</material>
     </gazebo>
 
     <joint name="middle_left_marker_joint" type="fixed">
@@ -229,10 +221,6 @@
             <inertia ixx="0.0" ixy="0.0" ixz="0.0" iyy="0.0" iyz="0.0" izz="0.0" />
         </inertial>
     </link>
-    <gazebo reference="middle_left_marker">
-        <material>Gazebo/White</material>
-    </gazebo>
-
     <!-- ********************** RIGHT ********************************* -->
     <joint name="middle_right_wheel_joint" type="continuous">
         <parent link="body_link" />
@@ -268,7 +256,6 @@
         <kd value="${contact_damping}" />
         <fdir1 value="1 0 0"/>
         <minDepth>0</minDepth>
-        <material>Gazebo/Red</material>
     </gazebo>
 
     <joint name="middle_right_marker_joint" type="fixed">
@@ -290,9 +277,6 @@
             <inertia ixx="0.0" ixy="0.0" ixz="0.0" iyy="0.0" iyz="0.0" izz="0.0" />
         </inertial>
     </link>
-    <gazebo reference="middle_right_marker">
-        <material>Gazebo/White</material>
-    </gazebo>
     
     
     <!-- ********************** WHEEL LINKS FRONT *********************************  -->
@@ -331,7 +315,6 @@
         <kd value="${contact_damping}" />
         <fdir1 value="1 0 0"/>
         <minDepth>0</minDepth>
-        <material>Gazebo/Red</material>
     </gazebo>
 
     <joint name="front_left_marker_joint" type="fixed">
@@ -353,10 +336,6 @@
             <inertia ixx="0.0" ixy="0.0" ixz="0.0" iyy="0.0" iyz="0.0" izz="0.0" />
         </inertial>
     </link>
-    <gazebo reference="front_left_marker">
-        <material>Gazebo/White</material>
-    </gazebo>
-
     <!-- ********************** RIGHT ********************************* -->
     <joint name="front_right_wheel_joint" type="continuous">
         <parent link="body_link" />
@@ -392,7 +371,6 @@
         <kd value="${contact_damping}" />
         <fdir1 value="1 0 0"/>
         <minDepth>0</minDepth>
-        <material>Gazebo/Red</material>
     </gazebo>
 
     <joint name="front_right_marker_joint" type="fixed">
@@ -414,8 +392,4 @@
             <inertia ixx="0.0" ixy="0.0" ixz="0.0" iyy="0.0" iyz="0.0" izz="0.0" />
         </inertial>
     </link>
-    <gazebo reference="front_right_marker">
-        <material>Gazebo/White</material>
-    </gazebo>
-
 </robot>

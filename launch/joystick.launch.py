@@ -28,7 +28,10 @@ def generate_launch_description():
     twist_stamper = Node(
             package='twist_stamper',
             executable='twist_stamper',
-            parameters=[{'use_sim_time': use_sim_time}],
+            parameters=[{
+                'use_sim_time': use_sim_time,
+                'frame_id': 'base_link'
+            }],
             remappings=[('/cmd_vel_in','/diff_cont/cmd_vel_unstamped'),
                         ('/cmd_vel_out','/diff_cont/cmd_vel')]
          )
@@ -39,7 +42,7 @@ def generate_launch_description():
             default_value='false',
             description='Use sim time if true'),
         DeclareLaunchArgument('joy_config', default_value='xbox'),
-        DeclareLaunchArgument('publish_stamped_twist', default_value='false'),
+        DeclareLaunchArgument('publish_stamped_twist', default_value='true'),
         joy_node,
         teleop_node,
         twist_stamper

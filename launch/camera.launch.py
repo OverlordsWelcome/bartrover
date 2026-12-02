@@ -17,7 +17,7 @@ def generate_launch_description():
                 'height': 480,
                 'format': 'YUYV',   # Pixel format
                 'role': 'video',    # video, view, or raw
-                'camera': 0        # Index of the camera
+                'camera': 0,        # Index of the camera
             }]
         ),
         

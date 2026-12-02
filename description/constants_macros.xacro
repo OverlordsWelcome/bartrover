@@ -28,11 +28,11 @@
 
     <xacro:property name="dynamic_damping" value="0.1" />
     <xacro:property name="limit_effort" value="100" />
-    <xacro:property name="limit_velocity" value="10" />
+    <xacro:property name="limit_velocity" value="100" />
     
     <!-- ********************** GAZEBO CONSTANTS *********************************  -->
-    <xacro:property name="lateral_friction" value="1.0" />
-    <xacro:property name="spinning_friction" value="0.1" />
+    <xacro:property name="lateral_friction" value="10.0" />
+    <xacro:property name="spinning_friction" value="5.0" />
     <xacro:property name="contact_stiffness" value="10000000.0" />
     <xacro:property name="contact_damping" value="1.0" />
 

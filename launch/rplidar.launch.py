@@ -14,7 +14,8 @@ def generate_launch_description():
                 'channel_type': 'serial',
                 'serial_port': '/dev/ttyRPLidar', 
                 'serial_baudrate': 460800,  # Critical: C1 specific baud rate
-                'frame_id': 'laser',
+                'frame_id': 'lidar_frame',
+                #'frame_id': 'laser',
                 'inverted': False,
                 'angle_compensate': True,
                 'scan_mode': 'Standard',    # C1 typically uses 'Standard' or 'Dense'
