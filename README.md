@@ -3,16 +3,13 @@ BartRover is a 6WD differential drive controlled bot built in ROS2
 
 <img width="5712" height="4284" alt="IMG_5194" src="https://github.com/user-attachments/assets/5329814e-e580-4b08-80ed-16172c33dbbc" />
 
-Build and code is based heavily on the tutorials of Articulated Robotics: https://articulatedrobotics.xyz/  (Shout-out, one of the best ROS2 tutorials out there)!
+Build and code is based heavily on the tutorials of Articulated Robotics: https://articulatedrobotics.xyz/  (Shout-out, one of the best ROS2 tutorials out there)! Updated to ROS2 Jazzy to utilize New Gazebo (Harmonic) and Ubuntu Noble as well as Docker development.
 
 Build 003  
 ROS2 version: Jazzy  
 Ubuntu: 24.xx Noble  
 
-NOTE - currently updating to ROS2 Jazzy to utilize New Gazebo (Harmonic) and Ubuntu Noble as well as Docker development.
-
 (Reference Docker Devcontainer also on Github).
-
 
 Capabilities: remote control via ros2_control, camera and lidar sensors.  Future builds (plans) to add self navigation.
 Launch files for both simulation and real bot also concurrently launch foxglove_bridge.
@@ -21,8 +18,8 @@ Joystick/gamepad capability by default with optional keyboard launch command.
 Concurrent requirements (place packages in src directory):
 
 	[This Repository]
-	git clone -b Jazzy https://github.com/yeagerninja/bartrover
-
+	git clone -b Jazzy https://github.com/OverlordsWelcome/bartrover
+	
 	[Concurrent Requirements]
 	camera_ros
 	git clone https://github.com/YJ0528/diffdrive_arduino
@@ -31,8 +28,8 @@ Concurrent requirements (place packages in src directory):
 	git clone https://github.com/Slamtec/sllidar_ros2.git
 
 	[Optional]
-	git clone https://github.com/yeagerninja/ROS2_devcontainer
-
+	git clone https://github.com/OverLordsWelcome/ROS2_devcontainer
+	
 
 Simulation:
 
